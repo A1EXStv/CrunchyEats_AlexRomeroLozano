@@ -11,47 +11,59 @@
     <script src="public/js/script.js"></script>
 </head>
 <body id="body-home">
-    <!-- Top Banner -->
+    <?php session_start(); ?>
     <?php include __DIR__ . '/nav.php'; ?>
 
-    <!-- Hero Section -->
     <section class="hero-section">
         <img src="/CrunchyEats_AlexRomeroLozano/public/img/primera_imagen_home.png" alt="Imagen publicidad">
     </section>
 
-    <!-- Products Section -->
     <section class="py-5">
         <div class="container">
             <div class="cabecera-products-section mb4">
                 <h2>Descuentos Navideños</h2>
-                <a href="#" class="text-decoration-none">Ver todo →</a>
+                <a href="#" class="vertodo">Ver todo →</a>
             </div>
             
-            <!-- Carousel -->
             <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
     <div class="carousel-inner">
         <?php
-        $chunks = array_chunk($productos, 4);
-        foreach ($chunks as $index => $slide) {
-            $active = $index === 0 ? 'active' : '';
-            echo "<div class='carousel-item $active'><div class='row'>";
-            foreach ($slide as $producto) {
-                echo "
-                <div class='col-md-3 col-sm-6'>
-                    <div class='product-card'>
-                        <img src='{$producto['imagen']}' alt='{$producto['nombre']}' class='product-image'>
-                        <div class='product-info'>
-                            <h5>{$producto['nombre']}</h5>
-                            <div class='product-price'>\${$producto['precio']}</div>
-                            <button class='btn-add-cart'>Añadir al carrito</button>
-                        </div>
-                    </div>
+
+
+$chunks = array_chunk($productos, 4);
+
+foreach ($chunks as $index => $slide) {
+
+    $active = $index === 0 ? 'active' : '';
+
+    echo "<div class='carousel-item $active'><div class='row'>";
+
+    foreach ($slide as $producto) {
+        $accionBoton = isset($_SESSION['usuario'])
+            ? "index.php?controller=carrito&action=agregar&id={$producto['id_producto']}"
+            : "index.php?controller=login&action=index";
+
+        echo "
+        <div class='col-md-3 col-sm-6'>
+            <div class='product-card'>
+                <img src='{$producto['imagen']}' alt='{$producto['nombre']}' class='product-image'>
+                <div class='product-info'>
+                    <h5>{$producto['nombre']}</h5>
+                    <div class='product-price'>\${$producto['precio']}</div>
+
+                    <button class='btn-add-cart' onclick=\"window.location.href='$accionBoton'\">
+                        Añadir al carrito
+                    </button>
+
                 </div>
-                ";
-            }
-            echo "</div></div>";
-        }
-        ?>
+            </div>
+        </div>
+        ";
+    }
+
+    echo "</div></div>";
+}
+?>
     </div>
     <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
         <span class="carousel-control-prev-icon"></span>
@@ -66,7 +78,6 @@
     <section class="container my-5">
         <div class="row g-4">
 
-            <!-- CARD 1 -->
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="anime-card">
                     <div class="anime-img">
@@ -79,7 +90,6 @@
                 </div>
             </div>
 
-            <!-- CARD 2 -->
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="anime-card">
                     <div class="anime-img">
@@ -92,7 +102,6 @@
                 </div>
             </div>
 
-            <!-- CARD 3 -->
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="anime-card">
                     <div class="anime-img">
@@ -109,7 +118,7 @@
     </section>
 
 <section class="two-card-section">
-    <div class="container"> <!-- reutilizamos el mismo contenedor que la sección de 3 tarjetas -->
+    <div class="container">
         <div class="two-card-row">
             <div class="two-card-col">
                 <div class="two-card">
@@ -162,7 +171,6 @@
 </section>
 
 
-    <!-- Features -->
     <section class="features-section">
         <div class="container">
             <h2 class="text-center mb-5">¡Tu destino definitivo para comprar fideos anime!</h2>

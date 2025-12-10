@@ -1,36 +1,22 @@
 <?php
-session_start();
+include_once __DIR__ . '/src/controllers/homeController.php';
+include_once __DIR__ . '/src/controllers/loginController.php';
+include_once __DIR__ . '/src/controllers/registroController.php';
 
-// Cargar automáticamente los controladores y modelos
-spl_autoload_register(function ($class) {
-    $paths = ['src/controllers/', 'src/models/', 'src/DAO/'];
-    foreach ($paths as $path) {
-        $file = $path . $class . '.php';
-        if (file_exists($file)) {
-            require_once $file;
-            return;
+if (isset($_GET['controller'])) {
+    $nombre_controller = $_GET['controller']. 'Controller';
+    if (class_exists($nombre_controller)) {
+        $controller = new $nombre_controller();
+        $action = $_GET['action'];
+        if (isset($action) && method_exists($controller, $action)) {
+            $controller->$action();
+        } else {
+            header("Location:404.php");
         }
+    } else{
+        echo "controller no encontrado: ". $nombre_controller;
     }
-});
-
-// Controlador y acción por defecto
-$controllerName = isset($_GET['controller']) ? ucfirst($_GET['controller']) . 'Controller' : 'homeController';
-$actionName = $_GET['action'] ?? 'index';
-
-// Verificar si la clase existe
-if (!class_exists($controllerName)) {
-    require_once "src/views/404.php";
-    exit;
+} else{
+    $controller = new homeController();
+    $controller->index();
 }
-
-// Crear instancia del controlador
-$controller = new $controllerName();
-
-// Verificar si la acción existe
-if (!method_exists($controller, $actionName)) {
-    require_once "src/views/404.php";
-    exit;
-}
-
-// Ejecutar la acción
-$controller->$actionName();
